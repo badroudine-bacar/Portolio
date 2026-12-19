@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #07090e;
+  --color-glass: rgba(12, 16, 26, 0.76);
+  --color-glass-strong: rgba(10, 14, 23, 0.9);
+  --color-hairline: rgba(255, 255, 255, 0.09);
+  --color-hairline-bright: rgba(255, 255, 255, 0.2);
+  --color-fg: #f1f5f9;
+  --color-fg-dim: #94a3b8;
+  --color-fg-faint: #64748b;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #07090e;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #38bdf8;
+    color: #07090e;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+/* Minimalist translucent glassmorphism */
+.glass-pill {
+  background: rgba(12, 16, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-drawer {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 18, 30, 0.86) 0%,
+    rgba(8, 11, 19, 0.92) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+/* Soft radial cosmic vignette behind 3D canvas */
+.space-backdrop {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 48%, rgba(30, 41, 75, 0.24), transparent 72%),
+    radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.07), transparent 45%),
+    radial-gradient(circle at 82% 74%, rgba(6, 182, 212, 0.07), transparent 45%),
+    #07090e;
+}
+
+/* Custom slim scrollbar inside drawer & modal */
+.slim-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+/* Clean print output when saving Recruiter Quick View as PDF */
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-cv-modal {
+    position: static !important;
+    inset: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
